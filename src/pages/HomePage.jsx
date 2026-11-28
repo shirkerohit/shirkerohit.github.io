@@ -55,7 +55,7 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
 
     useEffect(() => {
         // Primary title targeting all name variations
-        const title = 'Rohit Shirke | Senior Software Engineer & AI Enthusiast';
+        const title = 'Rohit Shirke | Senior Software Engineer & AI Specialist';
         const description = 'Rohit Shirke - Senior Software Engineer & AI Specialist, Mumbai, formerly with Shaadi.com. 10+ years experience building reliable web applications, backend systems, and AI-native products. LinkedIn Top Voice. 34K+ article views. Open-source maintainer with 5K+ installations. Browser extension & VS Code extension author.';
 
         document.title = title;
@@ -90,15 +90,6 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
         const twitterDescription = document.querySelector('meta[name="twitter:description"]');
         if (twitterDescription) {
             twitterDescription.setAttribute('content', description);
-        }
-
-        // Structured data language
-        const metaLocale = document.querySelector('meta[name="language"]');
-        if (!metaLocale) {
-            const langMeta = document.createElement('meta');
-            langMeta.name = 'language';
-            langMeta.content = 'en-US';
-            document.head.appendChild(langMeta);
         }
     }, []);
 

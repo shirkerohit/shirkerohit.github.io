@@ -6,7 +6,7 @@ import { usePageMeta } from '../utils/pageMeta';
 
 export default function BookshelfPage({ theme, onToggleTheme }) {
     usePageMeta(
-        'Bookshelf | Rohit Shirke | Senior Software Engineer & AI Enthusiast',
+        'Bookshelf | Rohit Shirke | Senior Software Engineer & AI Specialist',
         'Books that shaped how I think about systems, leadership, and life.',
         '/bookshelf',
     );
