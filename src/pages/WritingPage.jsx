@@ -6,7 +6,7 @@ import { usePageMeta } from '../utils/pageMeta';
 
 export default function WritingPage({ articles, loading, error, theme, onToggleTheme }) {
     usePageMeta(
-        'Writing | Rohit Shirke | Senior Software Engineer & AI Enthusiast',
+        'Writing | Rohit Shirke | Senior Software Engineer & AI Specialist',
         'Field notes on software architecture, AI systems, and practical engineering decisions.',
         '/writing',
     );

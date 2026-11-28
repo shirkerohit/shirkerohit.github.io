@@ -4,6 +4,9 @@ const SITE_ORIGIN = 'https://shirkerohit.github.io';
 
 export function usePageMeta(title, description, path) {
     useEffect(() => {
+        const normalizedPath = path.endsWith('/') ? path : `${path}/`;
+        const url = `${SITE_ORIGIN}${normalizedPath}`;
+
         document.title = title;
 
         const updates = [
@@ -12,7 +15,8 @@ export function usePageMeta(title, description, path) {
             ['meta[property="og:description"]', 'content', description],
             ['meta[name="twitter:title"]', 'content', title],
             ['meta[name="twitter:description"]', 'content', description],
-            ['link[rel="canonical"]', 'href', `${SITE_ORIGIN}${path}`],
+            ['meta[property="og:url"]', 'content', url],
+            ['link[rel="canonical"]', 'href', url],
         ];
 
         updates.forEach(([selector, attribute, value]) => {

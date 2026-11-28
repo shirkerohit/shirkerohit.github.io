@@ -6,7 +6,7 @@ import { usePageMeta } from '../utils/pageMeta';
 
 export default function ProjectsPage({ theme, onToggleTheme }) {
     usePageMeta(
-        'Projects | Rohit Shirke | Senior Software Engineer & AI Enthusiast',
+        'Projects | Rohit Shirke | Senior Software Engineer & AI Specialist',
         "A showcase of applications, developer tools, and privacy-focused services I'm actively building.",
         '/projects',
     );
