@@ -5,7 +5,7 @@ import ArticleCard from '../components/ArticleCard';
 import LatestPosts from '../components/LatestPosts';
 import Footer from '../components/Footer';
 
-const HERO_COPY_TEXT = 'I build backend systems, AI-native products, and developer tools with a bias for reliability, observability, and practical usefulness...';
+const HERO_COPY_TEXT = 'I design and build software systems engineered for scale, reliability, and real-world impact.';
 
 const socialLinks = [
     {
@@ -118,10 +118,10 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                 <section className="hero">
                     <div className="hero-main">
                         <h1>
-                            <span className="hero-greeting">Hey there, I'm</span>
-                            <span className="hero-name">Rohit P. Shirke</span>
+                            <span className="hero-greeting">Hi, I'm</span>
+                            <span className="hero-name">Rohit Shirke</span>
                         </h1>
-                        <p className="eyebrow">Software engineer • AI systems thinker</p>
+                        <p className="eyebrow">Senior Software Engineer | Solution Architect | AI Enthusiast</p>
                         <p className="hero-copy" aria-label={HERO_COPY_TEXT}>
                             <span className="terminal-prompt">&gt;</span>
                             <span>{heroCopy}</span>
@@ -148,20 +148,17 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                 <div className="home-content-grid">
                     <section id="about" className="section">
                         <div className="section-heading">
-                            <p className="eyebrow">About</p>
+                            <p className="eyebrow">About Rohit Shirke</p>
                         </div>
                         <div className="about">
                             <p>
-                                I'm a Software Engineer and Tech Lead with <strong>10+ years of experience</strong> designing, building, and scaling production-grade software across <strong>system architecture</strong>, <strong>backend engineering</strong>, <strong>cloud infrastructure</strong>, <strong>APIs</strong>, and <strong>modern frontend technologies</strong>.
+                                I'm a <strong> Senior Software Engineer </strong> and <strong> Architect </strong> with <strong>10+ years</strong> of experience designing, building, and scaling complex software systems across <strong> E-commerce & Retail, Logistics & Supply Chain, Fintech, SaaS, Legal Tech, </strong> and  <strong> Consumer Technology.</strong>
                             </p>
                             <p>
-                                Over the years, I've worked across the engineering stack, from architecting <strong>distributed systems</strong>, <strong>microservices</strong>, and <strong>event-driven architectures</strong> to building <strong>cloud-native platforms</strong> and high-performance applications. My experience spans different product domains, including <strong>fintech and financial workflows</strong>, <strong>consumer-facing platforms</strong>, <strong>SaaS products</strong>, and business-driven applications, giving me exposure to solving diverse technical and product challenges. My approach goes beyond making systems work. I focus on designing solutions that scale with business needs, perform reliably under pressure, and remain maintainable as complexity grows. I enjoy breaking down complex problems, making thoughtful architectural decisions, and turning ideas into production-ready products.
+                                I currently lead engineering initiatives across product domains, with growing focus on <strong> AI-native software </strong> including <strong> LLM applications, RAG systems, agentic workflows, orchestration, evaluation pipelines, and integrating AI capabilities </strong> into existing product & platforms..
                             </p>
                             <p>
-                                I currently lead engineering work across product domains, with recent focus on <strong>AI-native software</strong>: <strong>LLM applications</strong>, <strong>RAG systems</strong>, <strong>agentic workflows</strong>, <strong>orchestration</strong>, <strong>evaluation pipelines</strong>, and integrating AI capabilities into existing product ecosystems.
-                            </p>
-                            <p>
-                                Beyond my professional work, I enjoy building and experimenting with side projects - from AI-powered tools and productivity applications to personal finance solutions and developer utilities. I use these projects to explore emerging technologies, validate ideas, and turn practical problems into working products.
+                                Beyond my professional work, I tinker around <strong>open-source tools </strong> and developer utilities focused on improving productivity, share insights from my engineering experiences and explore emerging technologies.
                             </p>
                         </div>
                         <div className="technical-interests">
@@ -183,6 +180,10 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                                 <div className="impact-metric">
                                     <strong>10+</strong>
                                     <span>years in software engineering</span>
+                                </div>
+                                <div className="impact-metric">
+                                    <strong>6+</strong>
+                                    <span>industries (e-commerce, logistics, fintech, SaaS, legal tech, consumer)</span>
                                 </div>
                                 <div className="impact-metric">
                                     <strong>34K+</strong>
