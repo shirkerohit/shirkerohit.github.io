@@ -7,6 +7,19 @@ import Footer from '../components/Footer';
 
 const HERO_COPY_TEXT = 'I design and build software systems engineered for scale, reliability, and real-world impact.';
 
+function TokenStream({ active }) {
+    const [show, setShow] = useState(true);
+    useEffect(() => {
+        if (!active) {
+            setShow(false);
+            return;
+        }
+        const id = setInterval(() => setShow(s => !s), 150);
+        return () => clearInterval(id);
+    }, [active]);
+    return active && show ? <span className="token-stream" aria-hidden="true">▌</span> : null;
+}
+
 const socialLinks = [
     {
         label: 'Medium',
@@ -55,8 +68,8 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
 
     useEffect(() => {
         // Primary title targeting all name variations
-        const title = 'Rohit Shirke | Senior Software Engineer & AI Specialist';
-        const description = 'Rohit Shirke - Senior Software Engineer & AI Specialist, Mumbai, formerly with Shaadi.com. 10+ years experience building reliable web applications, backend systems, and AI-native products. LinkedIn Top Voice. 34K+ article views. Open-source maintainer with 5K+ installations. Browser extension & VS Code extension author.';
+        const title = 'Rohit Shirke | Senior Software Engineer | Solution Architect | AI Specialist';
+        const description = 'Rohit Shirke - Senior Software Engineer | Solution Architect | AI Specialist, Mumbai, formerly with Shaadi.com. 10+ years experience building reliable web applications, backend systems, and AI-native products. LinkedIn Top Voice. 34K+ article views. Open-source maintainer with 5K+ installations. Browser extension & VS Code extension author.';
 
         document.title = title;
         const metaDescription = document.querySelector('meta[name="description"]');
@@ -121,11 +134,12 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                             <span className="hero-greeting">Hi, I'm</span>
                             <span className="hero-name">Rohit Shirke</span>
                         </h1>
-                        <p className="eyebrow">Senior Software Engineer | Solution Architect | AI Enthusiast</p>
+                        <p className="eyebrow">Senior Software Engineer | Solution Architect | AI Specialist</p>
                         <p className="hero-copy" aria-label={HERO_COPY_TEXT}>
                             <span className="terminal-prompt">&gt;</span>
                             <span>{heroCopy}</span>
                             <span className="typing-caret" aria-hidden="true" />
+                            <TokenStream active={heroCopy.length > 0 && heroCopy.length < HERO_COPY_TEXT.length} />
                         </p>
                     </div>
                     <aside className="hero-rail field-notes" aria-label="Field notes">
@@ -152,10 +166,10 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                         </div>
                         <div className="about">
                             <p>
-                                I'm a <strong> Senior Software Engineer </strong> and <strong> Architect </strong> with <strong>10+ years</strong> of experience designing, building, and scaling complex software systems across <strong> E-commerce & Retail, Logistics & Supply Chain, Fintech, SaaS, Legal Tech, </strong> and  <strong> Consumer Technology.</strong>
+                                I'm a <strong> Senior Software Engineer, Solution Architect </strong> and <strong> AI Specialist </strong> with <strong>10+ years</strong> of experience designing, building, and scaling complex software systems across <strong> E-commerce & Retail, Logistics & Supply Chain, Fintech, SaaS, Legal Tech, </strong> and  <strong> Consumer Technology.</strong>
                             </p>
                             <p>
-                                I currently lead engineering initiatives across product domains, with growing focus on <strong> AI-native software </strong> including <strong> LLM applications, RAG systems, agentic workflows, orchestration, evaluation pipelines, and integrating AI capabilities </strong> into existing product & platforms..
+                                I currently lead engineering initiatives across product domains, with growing focus on <strong> AI-native software </strong> including <strong> LLM applications, RAG systems, agentic workflows, orchestration, evaluation pipelines, and integrating AI capabilities </strong> into existing product & platforms.
                             </p>
                             <p>
                                 Beyond my professional work, I tinker around <strong>open-source tools </strong> and developer utilities focused on improving productivity, share insights from my engineering experiences and explore emerging technologies.

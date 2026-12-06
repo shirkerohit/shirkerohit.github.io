@@ -361,6 +361,19 @@ h6 {
     animation: blink-caret 850ms step-end infinite;
 }
 
+.token-stream {
+    display: inline-flex;
+    margin-left: 0.3em;
+    font-family: var(--font-mono);
+    font-size: 0.7em;
+    line-height: 1;
+    color: var(--accent);
+    opacity: 0.7;
+    vertical-align: -0.05em;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+
 .terminal-prompt {
     color: var(--accent);
     margin-right: 0.5em;
@@ -1504,7 +1517,7 @@ h6 {
     }
 
     .home-sidebar .rail-post-list {
-        max-height: none;
+        max-height: 22rem;
     }
 
     .section-links {
