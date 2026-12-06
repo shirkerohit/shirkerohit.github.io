@@ -12,26 +12,26 @@ const escapeAttr = (value) => value.replace(/&/g, '&amp;').replace(/"/g, '&quot;
 const routes = [
     {
         path: 'writing/',
-        title: 'Writing | Rohit Shirke | Senior Software Engineer & AI Specialist',
+        title: 'Writing | Rohit Shirke | Senior Software Engineer | Solution Architect | AI Specialist',
         description: 'Field notes on software architecture, AI systems, and practical engineering decisions.',
         heading: 'Writing by Rohit Shirke',
-        summary: 'Field notes on software architecture, AI systems, and practical engineering decisions by Rohit Shirke, a senior software engineer and AI specialist in Mumbai.',
+        summary: 'Field notes on software architecture, AI systems, and practical engineering decisions by Rohit Shirke, a senior software engineer and architect in Mumbai.',
         links: [['/', 'Home'], ['/bookshelf/', 'Bookshelf']],
     },
     {
         path: 'bookshelf/',
-        title: 'Bookshelf | Rohit Shirke | Senior Software Engineer & AI Specialist',
+        title: 'Bookshelf | Rohit Shirke | Senior Software Engineer | Solution Architect | AI Specialist',
         description: 'Books that shaped how I think about systems, leadership, and life.',
         heading: 'Bookshelf of Rohit Shirke',
-        summary: 'Books that shaped how Rohit Shirke thinks about systems, leadership, and life. Rohit is a senior software engineer and AI specialist in Mumbai.',
+        summary: 'Books that shaped how Rohit Shirke thinks about systems, leadership, and life. Rohit is a senior software engineer and architect in Mumbai.',
         links: [['/', 'Home'], ['/writing/', 'Writing']],
     },
     {
         path: 'projects/',
-        title: 'Projects | Rohit Shirke | Senior Software Engineer & AI Specialist',
+        title: 'Projects | Rohit Shirke | Senior Software Engineer | Solution Architect | AI Specialist',
         description: "A showcase of applications, developer tools, and privacy-focused services I'm actively building.",
         heading: 'Projects by Rohit Shirke',
-        summary: 'Applications and developer tools built by Rohit Shirke, a senior software engineer and AI specialist in Mumbai, including a local-first expense tracker.',
+        summary: 'Applications and developer tools built by Rohit Shirke, a senior software engineer and architect in Mumbai, including a local-first expense tracker.',
         links: [['/', 'Home'], ['/writing/', 'Writing']],
     },
     {
