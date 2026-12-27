@@ -29,9 +29,9 @@ const routes = [
     {
         path: 'projects/',
         title: 'Projects | Rohit Shirke | Senior Software Engineer | Solution Architect | AI Specialist',
-        description: "A showcase of applications, developer tools, and privacy-focused services I'm actively building.",
+        description: "Things I've been building: independent projects, developer tools and experiments driven by curiosity and practical engineering problems.",
         heading: 'Projects by Rohit Shirke',
-        summary: 'Applications and developer tools built by Rohit Shirke, a senior software engineer and architect in Mumbai, including a local-first expense tracker.',
+        summary: 'Independent projects, developer tools and experiments built by Rohit Shirke, a senior software engineer and architect in Mumbai, including AI agent skills, browser and VS Code extensions, and small web applications.',
         links: [['/', 'Home'], ['/writing/', 'Writing']],
     },
     {
@@ -68,19 +68,19 @@ function buildRouteHtml(base, route) {
     let html = base;
 
     html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(route.title)}</title>`);
-    html = html.replace(/(<meta name="description" content=")[^"]*(")/, `$1${escapeAttr(route.description)}$2`);
+    html = html.replace(/(<meta name="description"\s*content=")[^"]*(")/, `$1${escapeAttr(route.description)}$2`);
     html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
     html = html.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`);
-    html = html.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${escapeAttr(route.title)}$2`);
-    html = html.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escapeAttr(route.description)}$2`);
-    html = html.replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escapeAttr(route.title)}$2`);
-    html = html.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escapeAttr(route.description)}$2`);
+    html = html.replace(/(<meta property="og:title"\s*content=")[^"]*(")/, `$1${escapeAttr(route.title)}$2`);
+    html = html.replace(/(<meta property="og:description"\s*content=")[^"]*(")/, `$1${escapeAttr(route.description)}$2`);
+    html = html.replace(/(<meta name="twitter:title"\s*content=")[^"]*(")/, `$1${escapeAttr(route.title)}$2`);
+    html = html.replace(/(<meta name="twitter:description"\s*content=")[^"]*(")/, `$1${escapeAttr(route.description)}$2`);
     html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${IMAGE}$2`);
     html = html.replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${IMAGE}$2`);
 
     if (route.noindex) {
         html = html.replace(
-            /(<meta name="robots" content=")[^"]*(")/,
+            /(<meta name="robots"\s*content=")[^"]*(")/,
             '$1noindex, follow$2',
         );
     }

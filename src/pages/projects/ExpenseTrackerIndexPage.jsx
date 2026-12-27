@@ -21,7 +21,7 @@ export default function ExpenseTrackerIndexPage({ theme, onToggleTheme }) {
                 <section className="project-hero doc-masthead">
                     <div className="project-hero-badge">
                         <span className="badge-icon">💰</span>
-                        <span className="badge-text">Local-First Mobile & Web App</span>
+                        <span className="badge-text">Native Cross-Platform Mobile App</span>
                     </div>
                     <h1>Expense Tracker</h1>
                     <p className="project-hero-lead">

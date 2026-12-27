@@ -1,13 +1,53 @@
 import { Link } from 'react-router-dom';
 import TopBar from '../components/TopBar';
 import Footer from '../components/Footer';
-import { PROJECTS } from '../data/projects';
+import { PROJECT_GROUPS, CURRENTLY_EXPLORING } from '../data/projects';
 import { usePageMeta } from '../utils/pageMeta';
+
+function ProjectLink({ link }) {
+    const className = 'project-link';
+
+    if (link.internal) {
+        return (
+            <Link className={className} to={link.href}>
+                {link.label}
+            </Link>
+        );
+    }
+
+    return (
+        <a className={className} href={link.href} target="_blank" rel="noreferrer">
+            {link.label}
+        </a>
+    );
+}
+
+function ProjectName({ project }) {
+    const primary = project.links[0];
+
+    if (!primary) {
+        return <span className="project-name">{project.name}</span>;
+    }
+
+    if (primary.internal) {
+        return (
+            <Link className="project-name" to={primary.href}>
+                {project.name}
+            </Link>
+        );
+    }
+
+    return (
+        <a className="project-name" href={primary.href} target="_blank" rel="noreferrer">
+            {project.name}
+        </a>
+    );
+}
 
 export default function ProjectsPage({ theme, onToggleTheme }) {
     usePageMeta(
         'Projects | Rohit Shirke | Senior Software Engineer | Solution Architect | AI Specialist',
-        "A showcase of applications, developer tools, and privacy-focused services I'm actively building.",
+        "Things I've been building: independent projects, developer tools and experiments driven by curiosity and practical engineering problems.",
         '/projects',
     );
 
@@ -18,39 +58,76 @@ export default function ProjectsPage({ theme, onToggleTheme }) {
                 <section className="section">
                     <div className="section-heading">
                         <p className="eyebrow">Projects</p>
-                        <h1>Things I've built, maintained, and contributed to.</h1>
+                        <h3>Things I&apos;ve been building.</h3>
                         <p className="section-sub">
-                            A showcase of applications, developer tools, and privacy-focused services I'm actively building.
+                            Independent projects, developer tools and experiments driven by curiosity
+                            and practical engineering problems.
                         </p>
                     </div>
 
-                    <div className="project-grid">
-                        {PROJECTS.map((project) => (
-                            <div key={project.id} className="project-card">
-                                <div className="project-card-header">
-                                    <span className="project-icon">{project.icon}</span>
-                                    <span className="project-status-badge">{project.status}</span>
-                                </div>
-                                <h2>{project.name}</h2>
-                                <p className="project-tagline">{project.tagline}</p>
-                                <p className="project-description">{project.description}</p>
-                                <div className="project-tags">
-                                    {project.tags.map((tag) => (
-                                        <span key={tag} className="tag-pill">{tag}</span>
+                    <div className="project-groups">
+                        {PROJECT_GROUPS.map((group) => (
+                            <section
+                                key={group.id}
+                                className="project-group"
+                                aria-labelledby={`group-${group.id}`}
+                            >
+                                <h4 className="project-group-title" id={`group-${group.id}`}>
+                                    {group.title}
+                                </h4>
+                                <div className="project-rows">
+                                    {group.projects.map((project) => (
+                                        <article className="project-row" key={project.id}>
+                                            <div className="project-row-body">
+                                                <div className="project-row-head">
+                                                    <ProjectName project={project} />
+                                                    <span className="project-kind">{project.kind}</span>
+                                                    {project.status && (
+                                                        <span className="project-status">{project.status}</span>
+                                                    )}
+                                                </div>
+                                                <p className="project-row-desc">{project.description}</p>
+                                            </div>
+                                            <div className="project-links">
+                                                {project.links.map((link) => (
+                                                    <ProjectLink key={link.label} link={link} />
+                                                ))}
+                                            </div>
+                                        </article>
                                     ))}
                                 </div>
-                                <div className="project-actions">
-                                    <Link to={project.path} className="btn btn-primary">
-                                        View Project Page &rarr;
-                                    </Link>
-                                    <div className="project-sub-links">
-                                        <Link to={project.privacyPath}>Privacy Policy</Link>
-                                        <span className="dot-separator">•</span>
-                                        <Link to={project.termsPath}>Terms & Conditions</Link>
-                                    </div>
-                                </div>
-                            </div>
+                            </section>
                         ))}
+                    </div>
+                </section>
+
+                <section className="section project-exploring">
+                    <div className="section-heading">
+                        <p className="eyebrow">Currently exploring</p>
+                        <h4>
+                            Not shipped products, just the areas my reading and side work keeps
+                            returning to.
+                        </h4>
+                    </div>
+                    <div className="rail-block">
+                        <ul className="exploring-list">
+                            {CURRENTLY_EXPLORING.map((interest) => (
+                                <li key={interest}>{interest}</li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div className="section-links">
+                        <a
+                            className="primary-link"
+                            href="https://github.com/shirkerohit"
+                            target="_blank"
+                            rel="noreferrer"
+                        >
+                            All repositories on GitHub
+                        </a>
+                        <Link className="secondary-link" to="/">
+                            Back to home
+                        </Link>
                     </div>
                 </section>
             </main>
