@@ -35,6 +35,14 @@ const routes = [
         links: [['/', 'Home'], ['/writing/', 'Writing']],
     },
     {
+        path: 'contact/',
+        title: 'Contact | Rohit Shirke | Senior Software Engineer | Solution Architect | AI Specialist',
+        description: 'Get in touch with Rohit Shirke - collaborations, engineering and AI conversations, and questions.',
+        heading: 'Contact Rohit Shirke',
+        summary: 'Reach out to Rohit Shirke, a senior software engineer, solution architect, and AI specialist in Mumbai, via LinkedIn, X, GitHub, or Medium.',
+        links: [['/', 'Home'], ['/writing/', 'Writing'], ['/projects/', 'Projects']],
+    },
+    {
         path: 'projects/expense-tracker/',
         title: 'Expense Tracker | Rohit Shirke',
         description: 'Local-first, privacy-focused personal expense tracker with optional Drive backup.',

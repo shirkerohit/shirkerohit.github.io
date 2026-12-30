@@ -75,10 +75,10 @@ export default function TopBar({ variant, theme, onToggleTheme }) {
                     {variant === 'home' ? (
                         <>
                             <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
-                            <a href="#writing" onClick={() => setMenuOpen(false)}>Writing</a>
+                            <Link to="/writing" onClick={() => setMenuOpen(false)}>Writing</Link>
                             <Link to="/projects" onClick={() => setMenuOpen(false)}>Projects</Link>
                             <Link to="/bookshelf" onClick={() => setMenuOpen(false)}>Bookshelf</Link>
-                            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+                            <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
                         </>
                     ) : (
                         <>
@@ -86,7 +86,7 @@ export default function TopBar({ variant, theme, onToggleTheme }) {
                             <Link to="/writing" onClick={() => setMenuOpen(false)}>Writing</Link>
                             <Link to="/projects" onClick={() => setMenuOpen(false)}>Projects</Link>
                             <Link to="/bookshelf" onClick={() => setMenuOpen(false)}>Bookshelf</Link>
-                            <Link to="/#contact" onClick={() => setMenuOpen(false)}>Contact</Link>
+                            <Link to="/contact" onClick={() => setMenuOpen(false)}>Contact</Link>
                         </>
                     )}
                     <button
