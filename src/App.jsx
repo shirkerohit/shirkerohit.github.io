@@ -5,6 +5,7 @@ import HomePage from './pages/HomePage';
 import WritingPage from './pages/WritingPage';
 import BookshelfPage from './pages/BookshelfPage';
 import ProjectsPage from './pages/ProjectsPage';
+import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
 import ExpenseTrackerIndexPage from './pages/projects/ExpenseTrackerIndexPage';
 import ExpenseTrackerPrivacyPage from './pages/projects/ExpenseTrackerPrivacyPage';
@@ -48,7 +49,7 @@ function App() {
 
         const themeColor = document.querySelector('meta[name="theme-color"]');
         if (themeColor) {
-            themeColor.setAttribute('content', theme === 'dark' ? '#121518' : '#275044');
+            themeColor.setAttribute('content', theme === 'dark' ? '#121518' : '#ffffff');
         }
     }, [theme]);
 
@@ -114,6 +115,15 @@ function App() {
                         path="/projects"
                         element={(
                             <ProjectsPage
+                                theme={theme}
+                                onToggleTheme={toggleTheme}
+                            />
+                        )}
+                    />
+                    <Route
+                        path="/contact"
+                        element={(
+                            <ContactPage
                                 theme={theme}
                                 onToggleTheme={toggleTheme}
                             />

@@ -1,108 +1,79 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import TopBar from '../components/TopBar';
-import ArticleCard from '../components/ArticleCard';
-import LatestPosts from '../components/LatestPosts';
-import Footer from '../components/Footer';
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import TopBar from "../components/TopBar";
+import ArticleCard from "../components/ArticleCard";
+import LatestPosts from "../components/LatestPosts";
+import Footer from "../components/Footer";
 
-const HERO_COPY_TEXT = 'I design and build software systems engineered for scale, reliability, and real-world impact.';
+const HERO_COPY_TEXT =
+    "I design and build software systems engineered for scale, reliability, and real-world impact.";
 
-function TokenStream({ active }) {
-    const [show, setShow] = useState(true);
-    useEffect(() => {
-        if (!active) {
-            setShow(false);
-            return;
-        }
-        const id = setInterval(() => setShow(s => !s), 150);
-        return () => clearInterval(id);
-    }, [active]);
-    return active && show ? <span className="token-stream" aria-hidden="true">▌</span> : null;
-}
-
-const socialLinks = [
-    {
-        label: 'Medium',
-        href: 'https://rohit-shirke.medium.com/',
-        icon: (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M13.54 12a6.8 6.8 0 1 1-13.6 0 6.8 6.8 0 0 1 13.6 0zm7.46 0c0 3.53-1.52 6.39-3.39 6.39S14.22 15.53 14.22 12s1.52-6.39 3.39-6.39S21 8.47 21 12zm3.04 0c0 3.16-.53 5.72-1.18 5.72s-1.18-2.56-1.18-5.72.53-5.72 1.18-5.72 1.18 2.56 1.18 5.72z" />
-            </svg>
-        ),
-    },
-    {
-        label: 'LinkedIn',
-        href: 'https://www.linkedin.com/in/rohit-shirke/',
-        icon: (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M0 0v24h24v-24H0zm8 19H5v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764S5.534 3.204 6.5 3.204 8.25 3.994 8.25 4.968 7.466 6.732 6.5 6.732zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.397-2.586 7-2.777 7 2.476v6.759z" />
-            </svg>
-        ),
-    },
-    {
-        label: 'GitHub',
-        href: 'https://github.com/shirkerohit',
-        icon: (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-            </svg>
-        ),
-    },
-    {
-        label: 'X',
-        href: 'https://x.com/rohit_p_shirke',
-        icon: (
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18.9 1.15h3.68l-8.03 9.18L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.59-9.82L0 1.15h7.59l5.24 6.93 6.07-6.93zm-1.29 19.5h2.04L6.49 3.23H4.3l13.31 17.42z" />
-            </svg>
-        ),
-    },
-];
-
-export default function HomePage({ articles, loading, error, theme, onToggleTheme }) {
+export default function HomePage({
+    articles,
+    loading,
+    error,
+    theme,
+    onToggleTheme,
+}) {
     const previewArticles = articles.slice(0, 5);
-    const prefersReducedMotion = typeof window !== 'undefined'
-        && typeof window.matchMedia === 'function'
-        && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const [heroCopy, setHeroCopy] = useState(prefersReducedMotion ? HERO_COPY_TEXT : '');
+    const prefersReducedMotion =
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const [heroCopy, setHeroCopy] = useState(
+        prefersReducedMotion ? HERO_COPY_TEXT : "",
+    );
 
     useEffect(() => {
         // Primary title targeting all name variations
-        const title = 'Rohit Shirke | Senior Software Engineer | Solution Architect | AI Specialist';
-        const description = 'Rohit Shirke - Senior Software Engineer | Solution Architect | AI Specialist, Mumbai, formerly with Shaadi.com. 10+ years experience building reliable web applications, backend systems, and AI-native products. LinkedIn Top Voice. 34K+ article views. Open-source maintainer with 5K+ installations. Browser extension & VS Code extension author.';
+        const title =
+            "Rohit Shirke | Senior Software Engineer | Solution Architect | AI Specialist";
+        const description =
+            "Rohit Shirke - Senior Software Engineer | Solution Architect | AI Specialist, Mumbai, formerly with Shaadi.com. 10+ years experience building reliable web applications, backend systems, and AI-native products. LinkedIn Top Voice. 35K+ article views. Open-source maintainer with 5K+ installations. Browser extension & VS Code extension author.";
 
         document.title = title;
-        const metaDescription = document.querySelector('meta[name="description"]');
+        const metaDescription = document.querySelector(
+            'meta[name="description"]',
+        );
         if (metaDescription) {
-            metaDescription.setAttribute('content', description);
+            metaDescription.setAttribute("content", description);
         }
 
         // Canonical URL - consolidate all name variations
         const canonicalLink = document.querySelector('link[rel="canonical"]');
         if (canonicalLink) {
-            canonicalLink.setAttribute('href', 'https://shirkerohit.github.io/');
+            canonicalLink.setAttribute(
+                "href",
+                "https://shirkerohit.github.io/",
+            );
         }
 
         // Open Graph
         const ogTitle = document.querySelector('meta[property="og:title"]');
         if (ogTitle) {
-            ogTitle.setAttribute('content', title);
+            ogTitle.setAttribute("content", title);
         }
 
-        const ogDescription = document.querySelector('meta[property="og:description"]');
+        const ogDescription = document.querySelector(
+            'meta[property="og:description"]',
+        );
         if (ogDescription) {
-            ogDescription.setAttribute('content', description);
+            ogDescription.setAttribute("content", description);
         }
 
         // Twitter
-        const twitterTitle = document.querySelector('meta[name="twitter:title"]');
+        const twitterTitle = document.querySelector(
+            'meta[name="twitter:title"]',
+        );
         if (twitterTitle) {
-            twitterTitle.setAttribute('content', title);
+            twitterTitle.setAttribute("content", title);
         }
 
-        const twitterDescription = document.querySelector('meta[name="twitter:description"]');
+        const twitterDescription = document.querySelector(
+            'meta[name="twitter:description"]',
+        );
         if (twitterDescription) {
-            twitterDescription.setAttribute('content', description);
+            twitterDescription.setAttribute("content", description);
         }
     }, []);
 
@@ -126,7 +97,11 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
 
     return (
         <>
-            <TopBar variant="home" theme={theme} onToggleTheme={onToggleTheme} />
+            <TopBar
+                variant="home"
+                theme={theme}
+                onToggleTheme={onToggleTheme}
+            />
             <main id="top">
                 <section className="hero">
                     <div className="hero-main">
@@ -134,15 +109,34 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                             <span className="hero-greeting">Hi, I'm</span>
                             <span className="hero-name">Rohit Shirke</span>
                         </h1>
-                        <p className="eyebrow">Senior Software Engineer | Solution Architect | AI Specialist</p>
-                        <p className="hero-copy" aria-label={HERO_COPY_TEXT}>
-                            <span className="terminal-prompt">&gt;</span>
-                            <span>{heroCopy}</span>
-                            <span className="typing-caret" aria-hidden="true" />
-                            <TokenStream active={heroCopy.length > 0 && heroCopy.length < HERO_COPY_TEXT.length} />
+                        <p className="eyebrow">
+                            Senior Software Engineer | Solution Architect | AI
+                            Specialist
+                        </p>
+                        <p className="hero-copy">
+                            <span className="sr-only">{HERO_COPY_TEXT}</span>
+                            <span
+                                className="hero-copy-sizer"
+                                aria-hidden="true"
+                            >
+                                <span className="terminal-prompt">&gt;</span>
+                                {HERO_COPY_TEXT}
+                                <span className="typing-caret" />
+                            </span>
+                            <span className="hero-copy-live" aria-hidden="true">
+                                <span className="terminal-prompt">&gt;</span>
+                                <span>{heroCopy}</span>
+                                <span
+                                    className="typing-caret"
+                                    aria-hidden="true"
+                                />
+                            </span>
                         </p>
                     </div>
-                    <aside className="hero-rail field-notes" aria-label="Field notes">
+                    <aside
+                        className="hero-rail field-notes"
+                        aria-label="Field notes"
+                    >
                         <div className="rail-block">
                             <span className="rail-label">Current Focus</span>
                             <ul>
@@ -166,13 +160,42 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                         </div>
                         <div className="about">
                             <p>
-                                I'm a <strong> Senior Software Engineer, Solution Architect </strong> and <strong> AI Specialist </strong> with <strong>10+ years</strong> of experience designing, building, and scaling complex software systems across <strong> E-commerce & Retail, Logistics & Supply Chain, Fintech, SaaS, Legal Tech, </strong> and  <strong> Consumer Technology.</strong>
+                                I'm a{" "}
+                                <strong>
+                                    {" "}
+                                    Senior Software Engineer, Solution
+                                    Architect{" "}
+                                </strong>{" "}
+                                and <strong> AI Specialist </strong> with{" "}
+                                <strong>10+ years</strong> of experience
+                                designing, building, and scaling complex
+                                software systems across{" "}
+                                <strong>
+                                    {" "}
+                                    E-commerce & Retail, Logistics & Supply
+                                    Chain, Fintech, SaaS, Legal Tech,{" "}
+                                </strong>{" "}
+                                and <strong> Consumer Technology.</strong>
                             </p>
                             <p>
-                                I currently lead engineering initiatives across product domains, with growing focus on <strong> AI-native software </strong> including <strong> LLM applications, RAG systems, agentic workflows, orchestration, evaluation pipelines, and integrating AI capabilities </strong> into existing product & platforms.
+                                I currently lead engineering initiatives across
+                                product domains, with growing focus on{" "}
+                                <strong> AI-native software </strong> including{" "}
+                                <strong>
+                                    {" "}
+                                    LLM applications, RAG systems, agentic
+                                    workflows, orchestration, evaluation
+                                    pipelines, and integrating AI
+                                    capabilities{" "}
+                                </strong>{" "}
+                                into existing product & platforms.
                             </p>
                             <p>
-                                Beyond my professional work, I tinker around <strong>open-source tools </strong> and developer utilities focused on improving productivity, share insights from my engineering experiences and explore emerging technologies.
+                                Beyond my professional work, I tinker around{" "}
+                                <strong>open-source tools </strong> and
+                                developer utilities focused on improving
+                                productivity, share insights from my engineering
+                                experiences and explore emerging technologies.
                             </p>
                         </div>
                         <div className="technical-interests">
@@ -188,7 +211,10 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                                 <span>Developer experience</span>
                             </div>
                         </div>
-                        <div className="impact-list" aria-label="Selected impact">
+                        <div
+                            className="impact-list"
+                            aria-label="Selected impact"
+                        >
                             <h4>Selected work</h4>
                             <div className="impact-metrics">
                                 <div className="impact-metric">
@@ -197,10 +223,13 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                                 </div>
                                 <div className="impact-metric">
                                     <strong>6+</strong>
-                                    <span>industries (e-commerce, logistics, fintech, SaaS, legal tech, consumer)</span>
+                                    <span>
+                                        industries (e-commerce, logistics,
+                                        fintech, SaaS, legal tech, consumer)
+                                    </span>
                                 </div>
                                 <div className="impact-metric">
-                                    <strong>34K+</strong>
+                                    <strong>35K+</strong>
                                     <span>article views</span>
                                 </div>
                                 <div className="impact-metric">
@@ -210,63 +239,71 @@ export default function HomePage({ articles, loading, error, theme, onToggleThem
                             </div>
                             <ul className="artifact-list">
                                 <li>
-                                    Recognized as a <strong>LinkedIn Top Voice</strong> for consistently sharing valuable insights on web development, software engineering, and emerging technologies.
+                                    Recognized as a{" "}
+                                    <strong>LinkedIn Top Voice</strong> for
+                                    consistently sharing valuable insights on
+                                    web development, software engineering, and
+                                    emerging technologies.
                                 </li>
                                 <li>
-                                    Built and maintained <strong>open-source Laravel packages</strong> adopted by the developer community, surpassing <strong>5,000+ installations</strong>.
+                                    Built and maintained{" "}
+                                    <strong>
+                                        open-source Laravel packages
+                                    </strong>{" "}
+                                    adopted by the developer community,
+                                    surpassing{" "}
+                                    <strong>5,000+ installations</strong>.
                                 </li>
                                 <li>
-                                    Published a <a href="https://microsoftedge.microsoft.com/addons/search?developer=Rohit%20S." target="_blank" rel="noreferrer"><strong>browser productivity extension</strong></a> with <strong>500+ active installations</strong> that streamlines everyday workflows.
+                                    Published a{" "}
+                                    <a
+                                        href="https://microsoftedge.microsoft.com/addons/search?developer=Rohit%20S."
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        <strong>
+                                            browser productivity extension
+                                        </strong>
+                                    </a>{" "}
+                                    with{" "}
+                                    <strong>500+ active installations</strong>{" "}
+                                    that streamlines everyday workflows.
                                 </li>
                                 <li>
-                                    Published a <a href="https://marketplace.visualstudio.com/items?itemName=RohitShirke.secret-masker" target="_blank" rel="noreferrer"><strong>VS Code extension</strong></a> that masks secrets across configuration files.
+                                    Published a{" "}
+                                    <a
+                                        href="https://marketplace.visualstudio.com/items?itemName=RohitShirke.secret-masker"
+                                        target="_blank"
+                                        rel="noreferrer"
+                                    >
+                                        <strong>VS Code extension</strong>
+                                    </a>{" "}
+                                    that masks secrets across configuration
+                                    files.
                                 </li>
                             </ul>
-                        </div>
-                    </section>
-
-                    <section id="writing" className="section">
-                        <div className="section-heading">
-                            <p className="eyebrow">Writing</p>
-                            <h4>Field notes on software architecture, AI systems, and practical engineering decisions, read by thousands of people.</h4>
-                        </div>
-                        <div className="article-list bibliography">
-                            {loading && <p>Loading recent writing...</p>}
-                            {!loading && error && <p>{error}</p>}
-                            {!loading && !error && previewArticles.length === 0 && <p>No articles available right now.</p>}
-                            {!loading && !error && previewArticles.map((article) => (
-                                <ArticleCard key={article.link} article={article} />
-                            ))}
-                        </div>
-                        <div className="section-links">
-                            <Link className="primary-link" to="/writing">
-                                More writing
-                            </Link>
-                            <a className="secondary-link" href="https://rohit-shirke.medium.com/" target="_blank" rel="noreferrer">
-                                Read on Medium
-                            </a>
                         </div>
                     </section>
 
                     <aside className="home-sidebar">
                         <LatestPosts />
                     </aside>
-                    <section id="contact" className="section">
-                        <div className="section-heading">
-                            <p className="eyebrow">Contact</p>
-                        </div>
-                        <div className="contact-card">
-                            <p>
-                                You can find me on any of the below channels. Let&apos;s say "hello".
-                            </p>
-                            <div className="social-links">
-                                {socialLinks.map((item) => (
-                                    <a key={item.label} href={item.href} target="_blank" rel="noreferrer" aria-label={item.label}>
-                                        {item.icon}
-                                        <span>{item.label}</span>
-                                    </a>
-                                ))}
+                    <section
+                        id="contact"
+                        className="section home-contact-section"
+                    >
+                        <div className="contact-cta">
+                            <div className="contact-cta-copy">
+                                <p className="contact-cta-eyebrow">Contact</p>
+                                <h2>Say &quot;hello&quot;.</h2>
+                                <p>
+                                    Have a project, a question, or just want to
+                                    connect? Let&apos;s talk.
+                                </p>
                             </div>
+                            <Link className="contact-cta-button" to="/contact">
+                                Get in touch <span aria-hidden="true">→</span>
+                            </Link>
                         </div>
                     </section>
                 </div>
